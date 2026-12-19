@@ -18,7 +18,6 @@
 [![MCP 2025-11-25](https://img.shields.io/badge/MCP-2025--11--25-6E56CF.svg)](https://modelcontextprotocol.io)
 [![pfSense API v2.11.1](https://img.shields.io/badge/pfSense%20API-v2.11.1-orange.svg)](https://pfrest.org/)
 [![Python 3.11–3.13](https://img.shields.io/badge/python-3.11%20|%203.12%20|%203.13-3776AB.svg)](https://www.python.org/)
-[![Tests](https://img.shields.io/badge/tests-710%20passing-brightgreen.svg)](#testing)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
@@ -42,7 +41,7 @@ Claude:  ✓ created peer on tun_wg0  →  here's the client config to import
 Letting an AI change a production firewall is only safe if the details are right, and that's where the work went:
 - A contract-test layer checks every tool's request format against the pfSense REST API schema.
 - Every change goes through a multi-layer guardrail pipeline.
-- CI runs 661 tests on Python 3.11–3.13, plus an end-to-end MCP protocol test.
+- CI runs the test suite on Python 3.11–3.13, plus an end-to-end MCP protocol test.
 
 **Latest release: [v1.2.1](https://github.com/alokemajumder/pfsense-mcp-server/releases/tag/v1.2.1)** · [Changelog](CHANGELOG.md)
 
@@ -409,7 +408,7 @@ Token savings on representative 30-record results (o200k tokens, lossless; repro
 ## Testing
 
 ```bash
-python3 -m pytest tests/ -v          # 661 tests
+python3 -m pytest tests/ -v          # full test suite
 python3 -m pytest tests/ --cov=pfsense_mcp_server   # with coverage (~50%)
 ```
 
@@ -464,7 +463,7 @@ scripts/
   generate_contract.py Regenerate the wire contract from an OpenAPI spec
   generate_token.py    Generate a secure MCP_API_KEY bearer token
   inspector_smoke.sh   End-to-end MCP protocol smoke test (MCP Inspector CLI)
-tests/                 661 tests (incl. tests/contract/ wire-contract suite)
+tests/                 Test suite (including wire-contract tests in tests/contract/)
 ```
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for the request lifecycle, guardrail
